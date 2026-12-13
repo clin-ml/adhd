@@ -1,0 +1,74 @@
+{
+  "features": [
+    {
+      "name": "brief_emotional_ctrl",
+      "rank": 1,
+      "importance": 0.0652
+    },
+    {
+      "name": "brief_work_mem",
+      "rank": 2,
+      "importance": 0.0398
+    },
+    {
+      "name": "weiss_family",
+      "rank": 3,
+      "importance": 0.0384
+    },
+    {
+      "name": "psi_distress",
+      "rank": 4,
+      "importance": 0.0345
+    },
+    {
+      "name": "brief_initiate",
+      "rank": 5,
+      "importance": 0.0307
+    },
+    {
+      "name": "brief_monitor",
+      "rank": 6,
+      "importance": 0.0302
+    },
+    {
+      "name": "apsd_narcissism",
+      "rank": 7,
+      "importance": 0.0296
+    },
+    {
+      "name": "male",
+      "rank": 8,
+      "importance": 0.0211
+    },
+    {
+      "name": "psi_difficult_child",
+      "rank": 9,
+      "importance": 0.0196
+    },
+    {
+      "name": "weiss_social",
+      "rank": 10,
+      "importance": 0.0187
+    },
+    {
+      "name": "age_y",
+      "rank": 11,
+      "importance": 0.0126
+    },
+    {
+      "name": "apsd_impulsivity",
+      "rank": 12,
+      "importance": 0.0125
+    },
+    {
+      "name": "qcd_school",
+      "rank": 13,
+      "importance": 0.0124
+    },
+    {
+      "name": "weiss_risky",
+      "rank": 14,
+      "importance": 0.004
+    }
+  ]
+}

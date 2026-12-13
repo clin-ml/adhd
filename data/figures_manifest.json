@@ -1,0 +1,49 @@
+{
+  "total": 4,
+  "figures": [
+    {
+      "id": "fig1",
+      "category": "main",
+      "filename": "Figure_1_Study_Design.png",
+      "width": 1918,
+      "height": 1341,
+      "title_en": "Fig. 1. Study design, cohort selection, and half-yearly EMR coding surveillance",
+      "title_zh": "图 1. 研究设计、队列纳入流程与半年度电子病历编码监测",
+      "caption_en": "(A) Selection of 2,374 unique school-age children with confirmed ADHD completing the 11-scale battery within 30 days (97.9% same-day), split chronologically into development (July 2021–June 2023; n = 1,412; 262 ADHD+DBD) and temporal validation (July 2023–June 2024; n = 962; 128 ADHD+DBD), with 1,190 post-truncation children retained separately. (B) Outcome counts across development and validation. (C) Half-yearly EMR-recorded DBD proportions with 95% Wilson CIs.",
+      "caption_zh": "(A) 2,374名完成全套11项量表（97.9%当日完成）的确诊ADHD学龄期儿童纳排流程，按时间切分为训练集（n=1,412；262例ADHD+DBD）与时间验证集（n=962；128例ADHD+DBD），2024年7月后1,190例作为编码截断期审计队列。(B) 训练集与时间验证集结局分布。(C) 半年度EMR记录DBD比例及95% Wilson置信区间。"
+    },
+    {
+      "id": "fig2",
+      "category": "main",
+      "filename": "Figure_2_Discrimination_Classification.png",
+      "width": 1828,
+      "height": 1297,
+      "title_en": "Fig. 2. Discrimination, predicted probability separation, and classification performance",
+      "title_zh": "图 2. 判别效能、预测概率分离度与分类准确性对比",
+      "caption_en": "(A) Development ROC curves (n = 1,412) for LR14, out-of-bag RF36, and CoreADHD-4. (B) Temporal validation ROC curves (n = 962; 128 ADHD+DBD) for LR14 (0.752), RF36 (0.750), CoreADHD-4 (0.710), Conners-HI (0.695), and SNAP-Core (0.658). (C) Predicted probability separation (validation P = 3.7 × 10⁻²⁰). (D) Confusion matrices at locked cutoffs (LR14: 0.1924; CoreADHD-4: 0.1832). (E) Validation sensitivity, specificity, accuracy, PPV, and NPV.",
+      "caption_zh": "(A) 训练集ROC曲线（n=1,412）。(B) 时间验证集ROC曲线（n=962，128例ADHD+DBD）：LR14（0.752）、RF36（0.750）、CoreADHD-4（0.710）、Conners-HI（0.695）与SNAP-Core（0.658）。(C) 预测概率分组小提琴图（验证集P=3.7×10⁻²⁰）。(D) 锁定Youden阈值下的验证集混淆矩阵（LR14较CoreADHD-4减少50例假阳性）。(E) 验证集敏感度、特异度、准确率、PPV与NPV柱状对比。"
+    },
+    {
+      "id": "fig3",
+      "category": "main",
+      "filename": "Figure_3_ML_Benchmark_SHAP.png",
+      "width": 1895,
+      "height": 1949,
+      "title_en": "Fig. 3. Machine-learning benchmark (116 pipelines) and SHAP interpretation of LR14",
+      "title_zh": "图 3. 116条机器学习管线基准对比与LR14可解释SHAP分析",
+      "caption_en": "(A) Complexity–generalization Pareto frontier across 116 pipelines; LR14 (k = 14) ranked #1 among k ≤ 14 models (validation AUC 0.752; nested 5-fold CV 0.774). (B) Apparent-to-validation AUC difference across representative linear and nonlinear models (LR14 −0.054 vs RF −0.221, SVM −0.197, XGBoost −0.117). (C) Validation mean |SHAP| and beeswarm summary (n = 962). (D) Individualized SHAP probability waterfall for a high-risk child.",
+      "caption_zh": "(A) 116条机器学习管线的复杂度-泛化帕累托前沿，LR14在k≤14简约模型中排名第一。(B) 代表性线性模型与复杂黑箱模型的训练-验证AUC衰减哑铃图（LR14仅−0.054，远优于RF的−0.221和SVM的−0.197）。(C) 时间验证集全局SHAP重要性与蜂群图。(D) 典型高危儿童个体化概率归因瀑布图。"
+    },
+    {
+      "id": "fig4",
+      "category": "main",
+      "filename": "Figure_4_Clinical_Utility_Stratification.png",
+      "width": 1878,
+      "height": 1385,
+      "title_en": "Fig. 4. Clinical utility (DCA), risk stratification, and reclassification in temporal validation",
+      "title_zh": "图 4. 时间验证集决策曲线（DCA）、风险三分位分层与重分类改善",
+      "caption_en": "(A) Decision curve analysis (0.05–0.45) comparing LR14 with core-symptom comparators, evaluate-all, and evaluate-none. (B) Monotonic recorded DBD proportions across locked development tertiles (<0.077: 4.6%, 0.077–0.206: 9.1%, ≥0.206: 27.3%; χ² P = 5.8 × 10⁻¹⁸) vs mean predicted risk. (C) Secondary cNRI (+0.491) and IDI (+0.0986) vs CoreADHD-4. (D) Net benefit across key thresholds 0.08–0.30.",
+      "caption_zh": "(A) 决策曲线分析（阈值0.05–0.45），LR14在0.08–0.30全部关键阈值优于全评估与不评估策略。(B) 锁定训练集三分位切点在验证集实现单调递增分层（4.6%→9.1%→27.3%，χ² P=5.8×10⁻¹⁸），同时直观展示高危组风险高估。(C) 次要重分类指标cNRI与IDI。(D) 关键临床阈值（0.08–0.30）净获益分组柱图。"
+    }
+  ]
+}

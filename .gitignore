@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+data/tables/
+*.csv
+*.xlsx
+*.joblib
+secure_server.py
+auth_config.json
+.env

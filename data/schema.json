@@ -1,0 +1,144 @@
+{
+  "features": [
+    {
+      "name": "male",
+      "type": "binary",
+      "min": 0.0,
+      "max": 1.0,
+      "median": 1,
+      "step": 1,
+      "description_en": "Biological sex",
+      "description_zh": "生物学性别"
+    },
+    {
+      "name": "age_y",
+      "type": "numeric",
+      "min": 6.0,
+      "max": 16.77,
+      "median": 8.26,
+      "step": 0.1,
+      "description_en": "Age at assessment",
+      "description_zh": "评估年龄"
+    },
+    {
+      "name": "brief_emotional_ctrl",
+      "type": "numeric",
+      "min": 10.0,
+      "max": 30.0,
+      "median": 18.0,
+      "step": 1,
+      "description_en": "BRIEF Emotional Control",
+      "description_zh": "BRIEF 情感控制"
+    },
+    {
+      "name": "brief_monitor",
+      "type": "numeric",
+      "min": 10.0,
+      "max": 24.0,
+      "median": 20.0,
+      "step": 1,
+      "description_en": "BRIEF Monitor",
+      "description_zh": "BRIEF 自我监控"
+    },
+    {
+      "name": "brief_work_mem",
+      "type": "numeric",
+      "min": 11.0,
+      "max": 30.0,
+      "median": 23.0,
+      "step": 1,
+      "description_en": "BRIEF Working Memory",
+      "description_zh": "BRIEF 工作记忆"
+    },
+    {
+      "name": "brief_initiate",
+      "type": "numeric",
+      "min": 8.0,
+      "max": 23.0,
+      "median": 16.0,
+      "step": 1,
+      "description_en": "BRIEF Initiate",
+      "description_zh": "BRIEF 启动能力"
+    },
+    {
+      "name": "weiss_family",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 2.9,
+      "median": 0.6,
+      "step": 0.05,
+      "description_en": "WFIRS-P Family",
+      "description_zh": "WFIRS-P 家庭功能"
+    },
+    {
+      "name": "weiss_social",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 2.86,
+      "median": 0.71,
+      "step": 0.05,
+      "description_en": "WFIRS-P Social Activities",
+      "description_zh": "WFIRS-P 社会活动"
+    },
+    {
+      "name": "weiss_risky",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 2.1,
+      "median": 0.2,
+      "step": 0.05,
+      "description_en": "WFIRS-P Risky Activities",
+      "description_zh": "WFIRS-P 冒险活动"
+    },
+    {
+      "name": "apsd_narcissism",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 13.0,
+      "median": 4.0,
+      "step": 1,
+      "description_en": "APSD Narcissism",
+      "description_zh": "APSD 自恋特质"
+    },
+    {
+      "name": "apsd_impulsivity",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 10.0,
+      "median": 5.0,
+      "step": 1,
+      "description_en": "APSD Impulsivity",
+      "description_zh": "APSD 冲动特质"
+    },
+    {
+      "name": "psi_difficult_child",
+      "type": "numeric",
+      "min": 12.0,
+      "max": 56.0,
+      "median": 34.0,
+      "step": 1,
+      "description_en": "PSI Difficult Child",
+      "description_zh": "PSI 困难儿童"
+    },
+    {
+      "name": "psi_distress",
+      "type": "numeric",
+      "min": 12.0,
+      "max": 58.0,
+      "median": 31.0,
+      "step": 1,
+      "description_en": "PSI Parental Distress",
+      "description_zh": "PSI 父母困扰"
+    },
+    {
+      "name": "qcd_school",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 9.0,
+      "median": 6.0,
+      "step": 1,
+      "description_en": "QCD School Period",
+      "description_zh": "QCD 学校时段"
+    }
+  ]
+}

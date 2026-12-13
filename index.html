@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>ADHD + DBD Risk Stratification Portal — Study Overview</title>
+  <link rel="stylesheet" href="./static/style.css?v=20261213b">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="./" class="site-title">
+        <span class="title-icon" aria-hidden="true">AD</span>
+        <span data-i18n="brand">ADHD–DBD Risk Portal</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <ul>
+          <li><a href="./" class="active" data-i18n="nav_home">Overview</a></li>
+          <li><a href="./eval/" data-i18n="nav_eval">Evaluation Workbench</a></li>
+          <li><a href="./predict/" data-i18n="nav_predict">Risk Calculator</a></li>
+          <li>
+            <div class="lang-switch" role="group" aria-label="Language switch">
+              <button type="button" data-lang="en" class="active">EN</button>
+              <button type="button" data-lang="zh">中文</button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="hero-banner">
+        <div class="hero-inner">
+          <div style="flex: 1 1 600px;">
+            <div class="hero-badges">
+              <span class="hero-pill" data-i18n="pill_cohort">Real-World Cohort · N = 2,374</span>
+              <span class="hero-pill" data-i18n="pill_model">Primary Model: LR14 Firth Logistic</span>
+              <span class="hero-pill" data-i18n="pill_val">Temporal Validation · n = 962</span>
+              <span class="hero-pill" data-i18n="pill_privacy">100% Client-Side · Zero Data Upload</span>
+            </div>
+            <h1 data-i18n="hero_title">Risk stratification for comorbid disruptive behavior disorders in school-age children with ADHD: Development and temporal validation of a prediction model in a Chinese clinical cohort</h1>
+            <p data-i18n="hero_sub">Development and temporal validation of an interpretable 14-variable clinical prediction model (LR14) built solely from routine non-core functional, executive, interpersonal, caregiver-stress, and circadian assessments—without core ADHD or DBD symptom checklists.</p>
+          </div>
+          <div class="hero-cta-group">
+            <a href="./predict/" class="btn-hero-light" data-i18n="cta_calc">Open Risk Calculator →</a>
+            <a href="./eval/" class="btn-hero-ghost" data-i18n="cta_eval">Explore 9-Tab Evaluation</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wb-cards" aria-label="Key Study Metrics">
+        <div class="wb-card">
+          <div class="num">2,374</div>
+          <div class="label" data-i18n="kpi_n">Primary Cohort (390 DBD, 16.4%)</div>
+        </div>
+        <div class="wb-card ok">
+          <div class="num">0.752</div>
+          <div class="label" data-i18n="kpi_auc">Temporal Validation AUROC (0.706–0.799)</div>
+        </div>
+        <div class="wb-card ok">
+          <div class="num">0.335</div>
+          <div class="label" data-i18n="kpi_auprc">Davis–Goadrich AUPRC (vs 0.133 prev.)</div>
+        </div>
+        <div class="wb-card">
+          <div class="num">93.8%</div>
+          <div class="label" data-i18n="kpi_npv">Validation NPV at Locked τ = 0.1924</div>
+        </div>
+        <div class="wb-card">
+          <div class="num">4.6% → 27.3%</div>
+          <div class="label" data-i18n="kpi_tert">Tertile Observed DBD (P = 5.8 × 10⁻¹⁸)</div>
+        </div>
+        <div class="wb-card">
+          <div class="num">#1 / k ≤ 14</div>
+          <div class="label" data-i18n="kpi_bench">116-Pipeline ML Benchmark (Linear #1–#87)</div>
+        </div>
+      </section>
+
+      <div class="content-layout">
+        <aside class="toc-sidebar" id="toc-sidebar">
+          <div class="toc-header" id="toc-toggle">
+            <span data-i18n="toc_title">On This Page</span>
+            <span id="toc-arrow">▾</span>
+          </div>
+          <div class="toc-body">
+            <ul>
+              <li><a href="#sec-design" data-i18n="toc_design">1. Study Design &amp; Cohort</a></li>
+              <li><a href="#sec-architecture" data-i18n="toc_arch">2. Six-Domain LR14 Architecture</a></li>
+              <li><a href="#sec-performance" data-i18n="toc_perf">3. Validation &amp; ML Benchmark</a></li>
+              <li><a href="#sec-utility" data-i18n="toc_util">4. Clinical Triage &amp; Modalities</a></li>
+              <li><a href="#sec-figures" data-i18n="toc_figs">5. Main Figures (Fig. 1–4)</a></li>
+              <li><a href="#sec-governance" data-i18n="toc_gov">6. Calibration, Privacy &amp; Contact</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="content-article">
+          <h2 id="sec-design" data-i18n="h_design">1. Study Design, Chronological Split &amp; Coding Surveillance</h2>
+          <p data-i18n-html="p_design_1">From <strong>34,706</strong> pediatric outpatient records screened at Kunming Children's Hospital (Department of Child Healthcare / Developmental–Behavioral Pediatrics), <strong>7,044</strong> unique school-age children had confirmed ADHD. Among them, <strong>2,374</strong> completed the full standardized 11-scale parent-report battery within 30 days (<strong>97.9% same-day</strong>; median age <strong>8.16 years</strong> [IQR 7.16–9.35]; <strong>83.9%</strong> boys) and constituted the primary modeling cohort.</p>
+          <p data-i18n-html="p_design_2">The primary outcome was EMR-recorded comorbid disruptive behavior disorder (<strong>ADHD+DBD</strong>; <em>n</em> = 390, <strong>16.4%</strong>), comprising ODD only (350, 89.7%), ODD+CD (22, 5.6%), CD only (5, 1.3%), and other DBD codes (13, 3.3%). To evaluate real-world temporal generalizability, the cohort was split chronologically without random leakage:</p>
+          <ul>
+            <li data-i18n-html="li_dev"><strong>Development Cohort (July 2021 – June 2023):</strong> <em>n</em> = 1,412 children, 262 recorded ADHD+DBD events (<strong>18.6%</strong>). Used exclusively for 500× bootstrap-LASSO stability selection, 5×5 repeated cross-validation peak locking (<em>k</em> = 14), Firth regression estimation, and locking the Youden threshold (<code>0.1924</code>) and tertile boundaries (<code>0.0766</code> / <code>0.2057</code>).</li>
+            <li data-i18n-html="li_val"><strong>Temporal Validation Cohort (July 2023 – June 2024):</strong> <em>n</em> = 962 children, 128 recorded ADHD+DBD events (<strong>13.3%</strong>). Held completely untouched during training and threshold locking.</li>
+            <li data-i18n-html="li_audit"><strong>Post-Truncation Audit Cohort (July 2024 – March 2025):</strong> <em>n</em> = 1,190 children analyzed separately after EMR surveillance revealed an abrupt coding collapse to <strong>1.01%</strong> (12/1,190), whereas locked <code>LR14</code> predicted a stable underlying risk distribution (mean <strong>16.4%</strong>; 339 children [28.5%] flagged ≥ 0.1924).</li>
+            <li data-i18n-html="li_sel"><strong>Selection-Bias Audit:</strong> Children excluded for incomplete 11-scale batteries (<em>n</em> = 3,453) had markedly lower recorded DBD rates than the included complete-battery cohort (<strong>1.6% vs 16.4%</strong>, <em>P</em> &lt; 0.0001), clarifying that <code>LR14</code> applies specifically to school-age ADHD referrals undergoing comprehensive behavioral assessment.</li>
+          </ul>
+
+          <h2 id="sec-architecture" data-i18n="h_arch">2. Six-Domain Non-Core Functional Architecture (LR14)</h2>
+          <p data-i18n-html="p_arch">To prevent circularity with diagnostic criteria, all core ADHD symptom subscales (SNAP-IV Inattention/Hyperactivity, Conners-HI) and DBD symptom checklists (SNAP-IV ODD, Conners Conduct) were excluded from the 36-predictor candidate pool. Forward 5×5 cross-validation peaked at <strong>14 variables</strong> (<code>EPV = 18.7</code>; max VIF = 2.00; exceeding Riley's minimum sample size of 636–768), spanning six complementary domains:</p>
+          <div class="feature-cards">
+            <div class="feature-card">
+              <h4 data-i18n="dom_brief_t">Executive Function (BRIEF · 4)</h4>
+              <p data-i18n="dom_brief_d">Emotional Control (+0.1513, top SHAP driver) and Monitor (+0.1129) increase DBD risk, whereas Working Memory (−0.1220) and Initiate (−0.1145) reflect cognitive-inattentive load inversely associated with DBD.</p>
+            </div>
+            <div class="feature-card">
+              <h4 data-i18n="dom_wfirs_t">Functional Impairment (WFIRS-P · 3)</h4>
+              <p data-i18n="dom_wfirs_d">Family Impairment (+0.8350, OR 2.31), Social Activities (+0.3811), and Risky Activities (+0.1735) capture real-world impairment across home and peer settings.</p>
+            </div>
+            <div class="feature-card">
+              <h4 data-i18n="dom_apsd_t">Interpersonal Traits (APSD · 2)</h4>
+              <p data-i18n="dom_apsd_d">Narcissism (+0.1133, 100% bootstrap frequency) and Impulsivity (+0.0733) quantify affective-interpersonal risk markers beyond ADHD core hyperactivity.</p>
+            </div>
+            <div class="feature-card">
+              <h4 data-i18n="dom_psi_t">Caregiver Stress (PSI-SF · 2)</h4>
+              <p data-i18n="dom_psi_d">Difficult Child (+0.0244) increases risk while Parental Distress (−0.0399) exhibits a conditional suppressor effect once child emotional/family severity is held constant.</p>
+            </div>
+            <div class="feature-card">
+              <h4 data-i18n="dom_demo_t">Demographics (2) &amp; Daily Routine (1)</h4>
+              <p data-i18n="dom_demo_d">Male sex (+0.7526, OR 2.12), older assessment age (+0.0771/yr), and QCD School-period functioning (−0.0615; higher QCD = better routine functioning).</p>
+            </div>
+          </div>
+
+          <h2 id="sec-performance" data-i18n="h_perf">3. Temporal Validation &amp; 116-Pipeline ML Benchmark</h2>
+          <p data-i18n-html="p_perf">In chronological validation (<em>n</em> = 962), locked <code>LR14</code> achieved an AUROC of <strong>0.752</strong> (95% CI 0.706–0.799) and Davis–Goadrich AUPRC of <strong>0.335</strong> (step-function AP <strong>0.341</strong> vs 0.133 prevalence), matching a 36-variable Random Forest (<code>RF36</code>: 0.750, DeLong <em>P</em> = 0.882) with 61% fewer inputs and significantly outperforming <code>Conners-HI</code> (0.695, <em>P</em> = 0.020), <code>SNAP-Core</code> (0.658, <em>P</em> = 0.002), <code>LR10</code> (0.739, <em>P</em> = 0.009), and <code>LR11</code> (0.744, <em>P</em> = 0.034). Against <code>CoreADHD-4</code> (0.710; ΔAUC +0.042, <em>P</em> = 0.080), <code>LR14</code> improved continuous NRI (+0.491, <em>P</em> &lt; 0.001) and IDI (+0.099, <em>P</em> &lt; 0.001) and avoided <strong>50 false positives</strong> at locked Youden thresholds.</p>
+          <p data-i18n-html="p_bench">Across a systematic benchmark of <strong>116 machine-learning pipelines</strong> (15 feature selectors × 11 classifiers), linear and regularized models occupied ranks <strong>#1 through #87</strong>, whereas all 29 nonlinear tree/kernel/neural pipelines clustered at <strong>#88–#116</strong> due to severe overfitting (apparent-to-validation drop −0.221 for RF, −0.197 for SVM, −0.117 for XGBoost vs −0.054 for <code>LR14</code>). Among all pipelines with <em>k</em> ≤ 14 predictors, <code>LR14</code> ranked <strong>#1</strong>.</p>
+
+          <h2 id="sec-utility" data-i18n="h_util">4. Clinical Triage Utility &amp; Multimodal Extensions</h2>
+          <ul>
+            <li data-i18n-html="li_tertile"><strong>Three-Tier Risk Stratification:</strong> Locked development tertiles separated validation children into Low (&lt;0.0766: <strong>4.6%</strong> [16/345]), Intermediate (0.0766–0.2057: <strong>9.1%</strong> [28/309]), and High (≥0.2057: <strong>27.3%</strong> [84/308]; χ² <em>P</em> = 5.8 × 10⁻¹⁸), supporting targeted structured clinical interviews.</li>
+            <li data-i18n-html="li_teacher"><strong>Matched Teacher Augmentation (<em>n</em> = 930):</strong> Adding 5 non-DBD teacher subscales (matched Firth) improved validation AUROC from <strong>0.754 → 0.776</strong> (<em>P</em> = 0.006), and all 8 teacher subscales reached <strong>0.791</strong> (<em>P</em> = 0.001), confirming multi-informant school ratings add genuine incremental value.</li>
+            <li data-i18n-html="li_blood"><strong>Matched Routine Blood Panel (<em>n</em> = 574, strict ±180 d per-panel masking):</strong> Routine CBC + biochemistry alone showed chance-level discrimination (AUROC <strong>0.514</strong> [0.446–0.582]) and offered zero incremental benefit over matched <code>LR14</code> Ridge (<strong>0.747 vs 0.751</strong>; ΔAUC −0.004, <em>P</em> = 0.476), arguing against routine venipuncture solely for DBD risk screening.</li>
+          </ul>
+
+          <h2 id="sec-figures" data-i18n="h_figs">5. Main Manuscript Figures (Fig. 1–4)</h2>
+          <p data-i18n-html="p_figs">Click any thumbnail below to inspect the high-resolution main figure in fullscreen, or open <a href="./eval/?tab=figures"><strong>Evaluation Workbench → Main Figures Gallery</strong></a> to review Fig. 1–4 alongside interactive model metrics.</p>
+          <div class="fig-grid" id="home-fig-grid"></div>
+
+          <h2 id="sec-governance" data-i18n="h_gov">6. Calibration Governance, Privacy &amp; Portal Navigation</h2>
+          <p data-i18n-html="p_gov_1">Because temporal validation revealed calibration drift (slope 0.73; CITL −0.46; Brier 0.1080 vs null 0.1154; exploratory within-validation intercept recalibration reduced Brier to 0.1033), any center adopting this model should perform local intercept/slope recalibration before interpreting raw probabilities. Use the two interactive workbenches below to inspect every result or test individualized profiles:</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 18px;">
+            <a href="./eval/" class="btn btn-primary" data-i18n="btn_go_eval">Open 9-Tab Evaluation Workbench</a>
+            <a href="./predict/" class="btn btn-secondary" data-i18n="btn_go_pred">Open Online Risk Calculator</a>
+          </div>
+          <div class="kd-ref-card" data-i18n-html="ref_card">
+            <strong>Institutional Attribution &amp; Privacy Statement:</strong> Department of Child Healthcare / Developmental–Behavioral Pediatrics, Kunming Children's Hospital, Yunnan, China. This static companion portal executes 100% locally in your browser using locked regression weights and aggregated cohort statistics; zero individual patient records or identifiers are stored or transmitted. Contact: <a href="mailto:chenjiyu1994@hotmail.com">chenjiyu1994@hotmail.com</a>.
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <div class="fig-lightbox" id="fig-lightbox" role="dialog" aria-modal="true" aria-label="Figure preview">
+    <div class="fig-lightbox-box">
+      <div class="fig-lightbox-head">
+        <h4 id="lb-title">Figure Preview</h4>
+        <button type="button" class="fig-lightbox-close" id="lb-close" aria-label="Close">×</button>
+      </div>
+      <div class="fig-lightbox-body">
+        <img id="lb-img" src="" alt="Manuscript figure preview">
+      </div>
+      <div class="fig-lightbox-cap" id="lb-cap"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div data-i18n="footer_main">School-Age ADHD Comorbid DBD Risk Stratification Portal · Department of Child Healthcare / Developmental–Behavioral Pediatrics, Kunming Children's Hospital</div>
+      <div class="footer-meta" data-i18n="footer_sub">For medical research and academic peer review only · Zero-backend static web application · Contact: chenjiyu1994@hotmail.com</div>
+    </div>
+  </footer>
+
+  <script>
+  (function() {
+    const I18N = {
+      en: {
+        brand: "ADHD–DBD Risk Portal",
+        nav_home: "Overview",
+        nav_eval: "Evaluation Workbench",
+        nav_predict: "Risk Calculator",
+        pill_cohort: "Real-World Cohort · N = 2,374",
+        pill_model: "Primary Model: LR14 Firth Logistic",
+        pill_val: "Temporal Validation · n = 962",
+        pill_privacy: "100% Client-Side · Zero Data Upload",
+        hero_title: "Risk stratification for comorbid disruptive behavior disorders in school-age children with ADHD: Development and temporal validation of a prediction model in a Chinese clinical cohort",
+        hero_sub: "Development and temporal validation of an interpretable 14-variable clinical prediction model (LR14) built solely from routine non-core functional, executive, interpersonal, caregiver-stress, and circadian assessments—without core ADHD or DBD symptom checklists.",
+        cta_calc: "Open Risk Calculator →",
+        cta_eval: "Explore 9-Tab Evaluation",
+        kpi_n: "Primary Cohort (390 DBD, 16.4%)",
+        kpi_auc: "Temporal Validation AUROC (0.706–0.799)",
+        kpi_auprc: "Davis–Goadrich AUPRC (vs 0.133 prev.)",
+        kpi_npv: "Validation NPV at Locked τ = 0.1924",
+        kpi_tert: "Tertile Observed DBD (P = 5.8 × 10⁻¹⁸)",
+        kpi_bench: "116-Pipeline ML Benchmark (Linear #1–#87)",
+        toc_title: "On This Page",
+        toc_design: "1. Study Design & Cohort",
+        toc_arch: "2. Six-Domain LR14 Architecture",
+        toc_perf: "3. Validation & ML Benchmark",
+        toc_util: "4. Clinical Triage & Modalities",
+        toc_figs: "5. Main Figures (Fig. 1–4)",
+        toc_gov: "6. Calibration, Privacy & Contact",
+        h_design: "1. Study Design, Chronological Split & Coding Surveillance",
+        p_design_1: "From <strong>34,706</strong> pediatric outpatient records screened at Kunming Children's Hospital (Department of Child Healthcare / Developmental–Behavioral Pediatrics), <strong>7,044</strong> unique school-age children had confirmed ADHD. Among them, <strong>2,374</strong> completed the full standardized 11-scale parent-report battery within 30 days (<strong>97.9% same-day</strong>; median age <strong>8.16 years</strong> [IQR 7.16–9.35]; <strong>83.9%</strong> boys) and constituted the primary modeling cohort.",
+        p_design_2: "The primary outcome was EMR-recorded comorbid disruptive behavior disorder (<strong>ADHD+DBD</strong>; <em>n</em> = 390, <strong>16.4%</strong>), comprising ODD only (350, 89.7%), ODD+CD (22, 5.6%), CD only (5, 1.3%), and other DBD codes (13, 3.3%). To evaluate real-world temporal generalizability, the cohort was split chronologically without random leakage:",
+        li_dev: "<strong>Development Cohort (July 2021 – June 2023):</strong> <em>n</em> = 1,412 children, 262 recorded ADHD+DBD events (<strong>18.6%</strong>). Used exclusively for 500× bootstrap-LASSO stability selection, 5×5 repeated cross-validation peak locking (<em>k</em> = 14), Firth regression estimation, and locking the Youden threshold (<code>0.1924</code>) and tertile boundaries (<code>0.0766</code> / <code>0.2057</code>).",
+        li_val: "<strong>Temporal Validation Cohort (July 2023 – June 2024):</strong> <em>n</em> = 962 children, 128 recorded ADHD+DBD events (<strong>13.3%</strong>). Held completely untouched during training and threshold locking.",
+        li_audit: "<strong>Post-Truncation Audit Cohort (July 2024 – March 2025):</strong> <em>n</em> = 1,190 children analyzed separately after EMR surveillance revealed an abrupt coding collapse to <strong>1.01%</strong> (12/1,190), whereas locked <code>LR14</code> predicted a stable underlying risk distribution (mean <strong>16.4%</strong>; 339 children [28.5%] flagged ≥ 0.1924).",
+        li_sel: "<strong>Selection-Bias Audit:</strong> Children excluded for incomplete 11-scale batteries (<em>n</em> = 3,453) had markedly lower recorded DBD rates than the included complete-battery cohort (<strong>1.6% vs 16.4%</strong>, <em>P</em> &lt; 0.0001), clarifying that <code>LR14</code> applies specifically to school-age ADHD referrals undergoing comprehensive behavioral assessment.",
+        h_arch: "2. Six-Domain Non-Core Functional Architecture (LR14)",
+        p_arch: "To prevent circularity with diagnostic criteria, all core ADHD symptom subscales (SNAP-IV Inattention/Hyperactivity, Conners-HI) and DBD symptom checklists (SNAP-IV ODD, Conners Conduct) were excluded from the 36-predictor candidate pool. Forward 5×5 cross-validation peaked at <strong>14 variables</strong> (<code>EPV = 18.7</code>; max VIF = 2.00; exceeding Riley's minimum sample size of 636–768), spanning six complementary domains:",
+        dom_brief_t: "Executive Function (BRIEF · 4)",
+        dom_brief_d: "Emotional Control (+0.1513, top SHAP driver) and Monitor (+0.1129) increase DBD risk, whereas Working Memory (−0.1220) and Initiate (−0.1145) reflect cognitive-inattentive load inversely associated with DBD.",
+        dom_wfirs_t: "Functional Impairment (WFIRS-P · 3)",
+        dom_wfirs_d: "Family Impairment (+0.8350, OR 2.31), Social Activities (+0.3811), and Risky Activities (+0.1735) capture real-world impairment across home and peer settings.",
+        dom_apsd_t: "Interpersonal Traits (APSD · 2)",
+        dom_apsd_d: "Narcissism (+0.1133, 100% bootstrap frequency) and Impulsivity (+0.0733) quantify affective-interpersonal risk markers beyond ADHD core hyperactivity.",
+        dom_psi_t: "Caregiver Stress (PSI-SF · 2)",
+        dom_psi_d: "Difficult Child (+0.0244) increases risk while Parental Distress (−0.0399) exhibits a conditional suppressor effect once child emotional/family severity is held constant.",
+        dom_demo_t: "Demographics (2) & Daily Routine (1)",
+        dom_demo_d: "Male sex (+0.7526, OR 2.12), older assessment age (+0.0771/yr), and QCD School-period functioning (−0.0615; higher QCD = better routine functioning).",
+        h_perf: "3. Temporal Validation & 116-Pipeline ML Benchmark",
+        p_perf: "In chronological validation (<em>n</em> = 962), locked <code>LR14</code> achieved an AUROC of <strong>0.752</strong> (95% CI 0.706–0.799) and Davis–Goadrich AUPRC of <strong>0.335</strong> (step-function AP <strong>0.341</strong> vs 0.133 prevalence), matching a 36-variable Random Forest (<code>RF36</code>: 0.750, DeLong <em>P</em> = 0.882) with 61% fewer inputs and significantly outperforming <code>Conners-HI</code> (0.695, <em>P</em> = 0.020), <code>SNAP-Core</code> (0.658, <em>P</em> = 0.002), <code>LR10</code> (0.739, <em>P</em> = 0.009), and <code>LR11</code> (0.744, <em>P</em> = 0.034). Against <code>CoreADHD-4</code> (0.710; ΔAUC +0.042, <em>P</em> = 0.080), <code>LR14</code> improved continuous NRI (+0.491, <em>P</em> &lt; 0.001) and IDI (+0.099, <em>P</em> &lt; 0.001) and avoided <strong>50 false positives</strong> at locked Youden thresholds.",
+        p_bench: "Across a systematic benchmark of <strong>116 machine-learning pipelines</strong> (15 feature selectors × 11 classifiers), linear and regularized models occupied ranks <strong>#1 through #87</strong>, whereas all 29 nonlinear tree/kernel/neural pipelines clustered at <strong>#88–#116</strong> due to severe overfitting (apparent-to-validation drop −0.221 for RF, −0.197 for SVM, −0.117 for XGBoost vs −0.054 for <code>LR14</code>). Among all pipelines with <em>k</em> ≤ 14 predictors, <code>LR14</code> ranked <strong>#1</strong>.",
+        h_util: "4. Clinical Triage Utility & Multimodal Extensions",
+        li_tertile: "<strong>Three-Tier Risk Stratification:</strong> Locked development tertiles separated validation children into Low (&lt;0.0766: <strong>4.6%</strong> [16/345]), Intermediate (0.0766–0.2057: <strong>9.1%</strong> [28/309]), and High (≥0.2057: <strong>27.3%</strong> [84/308]; χ² <em>P</em> = 5.8 × 10⁻¹⁸), supporting targeted structured clinical interviews.",
+        li_teacher: "<strong>Matched Teacher Augmentation (<em>n</em> = 930):</strong> Adding 5 non-DBD teacher subscales (matched Firth) improved validation AUROC from <strong>0.754 → 0.776</strong> (<em>P</em> = 0.006), and all 8 teacher subscales reached <strong>0.791</strong> (<em>P</em> = 0.001), confirming multi-informant school ratings add genuine incremental value.",
+        li_blood: "<strong>Matched Routine Blood Panel (<em>n</em> = 574, strict ±180 d per-panel masking):</strong> Routine CBC + biochemistry alone showed chance-level discrimination (AUROC <strong>0.514</strong> [0.446–0.582]) and offered zero incremental benefit over matched <code>LR14</code> Ridge (<strong>0.747 vs 0.751</strong>; ΔAUC −0.004, <em>P</em> = 0.476), arguing against routine venipuncture solely for DBD risk screening.",
+        h_figs: "5. Main Manuscript Figures (Fig. 1–4)",
+        p_figs: "Click any thumbnail below to inspect the high-resolution main figure in fullscreen, or open <a href=\"./eval/?tab=figures\"><strong>Evaluation Workbench → Main Figures Gallery</strong></a> to review Fig. 1–4 alongside interactive model metrics.",
+        tag_main: "Main Figure",
+        h_gov: "6. Calibration Governance, Privacy & Portal Navigation",
+        p_gov_1: "Because temporal validation revealed calibration drift (slope 0.73; CITL −0.46; Brier 0.1080 vs null 0.1154; exploratory within-validation intercept recalibration reduced Brier to 0.1033), any center adopting this model should perform local intercept/slope recalibration before interpreting raw probabilities. Use the two interactive workbenches below to inspect every result or test individualized profiles:",
+        btn_go_eval: "Open 9-Tab Evaluation Workbench",
+        btn_go_pred: "Open Online Risk Calculator",
+        ref_card: "<strong>Institutional Attribution &amp; Privacy Statement:</strong> Department of Child Healthcare / Developmental–Behavioral Pediatrics, Kunming Children's Hospital, Yunnan, China. This static companion portal executes 100% locally in your browser using locked regression weights and aggregated cohort statistics; zero individual patient records or identifiers are stored or transmitted. Contact: <a href=\"mailto:chenjiyu1994@hotmail.com\">chenjiyu1994@hotmail.com</a>.",
+        footer_main: "School-Age ADHD Comorbid DBD Risk Stratification Portal · Department of Child Healthcare / Developmental–Behavioral Pediatrics, Kunming Children's Hospital",
+        footer_sub: "For medical research and academic peer review only · Zero-backend static web application · Contact: chenjiyu1994@hotmail.com"
+      },
+      zh: {
+        brand: "ADHD 共病 DBD 风险分层平台",
+        nav_home: "研究总览",
+        nav_eval: "模型评估工作台",
+        nav_predict: "在线风险计算器",
+        pill_cohort: "真实世界队列 · N = 2,374",
+        pill_model: "锁定主模型：LR14 Firth 逻辑回归",
+        pill_val: "时间外部验证 · n = 962",
+        pill_privacy: "纯前端零上传 · 保护患者隐私",
+        hero_title: "2,374例学龄期 ADHD 儿童共病破坏性行为障碍（DBD）的风险分层平台",
+        hero_sub: "基于常规非核心功能、执行功能、人际特质、照护者压力与日常节律评估开发并经时间验证的可解释 14 变量临床预测模型（LR14）——不依赖 ADHD 核心症状或 DBD 诊断量表。",
+        cta_calc: "进入在线风险计算器 →",
+        cta_eval: "查看 9 标签模型评估",
+        kpi_n: "主队列总样本（390例 DBD，16.4%）",
+        kpi_auc: "时间验证 AUROC（0.706–0.799）",
+        kpi_auprc: "Davis–Goadrich AUPRC（基线 0.133）",
+        kpi_npv: "锁定阈值 τ = 0.1924 验证集 NPV",
+        kpi_tert: "三分位实测 DBD 梯度（P = 5.8 × 10⁻¹⁸）",
+        kpi_bench: "116 种 ML 流水线基准（线性包揽 #1–#87）",
+        toc_title: "本页目录",
+        toc_design: "1. 研究设计与时间切分",
+        toc_arch: "2. 六大功能域 LR14 架构",
+        toc_perf: "3. 时间验证与 116-ML 基准",
+        toc_util: "4. 临床分诊与多模态拓展",
+        toc_figs: "5. 论文主图速览（Fig. 1–4）",
+        toc_gov: "6. 校准治理、隐私与联系",
+        h_design: "1. 研究设计、时间切分与电子病历编码监测",
+        p_design_1: "本研究自昆明市儿童医院（儿童保健科 / 发育行为儿科）筛查 <strong>34,706</strong> 条儿科门诊记录，确认 <strong>7,044</strong> 名独立学龄期 ADHD 儿童。其中 <strong>2,374</strong> 名在 30 天内完成标准化 11 项家长评估量表（<strong>97.9% 当日完成</strong>；中位年龄 <strong>8.16 岁</strong> [IQR 7.16–9.35]；男童占 <strong>83.9%</strong>），纳入主建模与时间验证队列。",
+        p_design_2: "主要结局为电子病历记录的共病破坏性行为障碍（<strong>ADHD+DBD</strong>；<em>n</em> = 390，<strong>16.4%</strong>），包括单纯对立违抗障碍 ODD（350 例，89.7%）、ODD 合并品行障碍 CD（22 例，5.6%）、单纯 CD（5 例，1.3%）及其他 DBD 编码（13 例，3.3%）。研究严格按就诊时间切分以避免随机泄露：",
+        li_dev: "<strong>开发集（2021年7月 – 2023年6月）：</strong><em>n</em> = 1,412 例，262 例记录 ADHD+DBD（<strong>18.6%</strong>）。所有 500 次 Bootstrap-LASSO 稳定性筛选、5×5 重复交叉验证峰值锁定（<em>k</em> = 14）、Firth 惩罚回归参数估计以及 Youden 主阈值（<code>0.1924</code>）和三分位切点（<code>0.0766</code> / <code>0.2057</code>）均在此唯一完成并锁定。",
+        li_val: "<strong>时间验证集（2023年7月 – 2024年6月）：</strong><em>n</em> = 962 例，128 例记录 ADHD+DBD（<strong>13.3%</strong>）。在训练、调参与阈值锁定期间完全盲法封存。",
+        li_audit: "<strong>编码截断期审计队列（2024年7月 – 2025年3月）：</strong><em>n</em> = 1,190 例。半年度监测发现该阶段 EMR 编码 DBD 骤降至 <strong>1.01%</strong>（12/1,190），而锁定 <code>LR14</code> 预测底层风险结构保持高度稳定（均值 <strong>16.4%</strong>；339 例 [28.5%] ≥ 0.1924），故独立开展审计以避免污染验证集。",
+        li_sel: "<strong>选择偏倚审计：</strong>因未完成全部 11 项量表而被排除的 3,453 例儿童记录 DBD 率显著更低（<strong>1.6% vs 16.4%</strong>，<em>P</em> &lt; 0.0001），提示 <code>LR14</code> 适用于接受完整发育行为评估的学龄期 ADHD 门诊转诊人群。",
+        h_arch: "2. 六大非核心功能域架构（LR14）",
+        p_arch: "为彻底避免与诊断标准产生循环论证，36 个候选变量池预先排除了全部 ADHD 核心症状分量表（SNAP-IV 注意缺陷/多动冲动、Conners 多动指数）以及 DBD 症状量表（SNAP-IV ODD、Conners 品行问题）。前向 5×5 交叉验证在 <strong>14 个变量</strong>处达到峰值（<code>EPV = 18.7</code>；最大 VIF = 2.00；远超 Riley 最小样本量 636–768），覆盖六个互补维度：",
+        dom_brief_t: "执行功能（BRIEF · 4项）",
+        dom_brief_d: "情感控制（+0.1513，首要 SHAP 驱动因子）与自我监控（+0.1129）升高 DBD 风险；工作记忆（−0.1220）与启动能力（−0.1145）反映偏向注意缺陷/认知负担维度，在多变量模型中与 DBD 呈负向关联。",
+        dom_wfirs_t: "日常功能损害（WFIRS-P · 3项）",
+        dom_wfirs_d: "家庭功能（+0.8350，OR 2.31）、社会活动（+0.3811）与冒险活动（+0.1735）刻画真实家庭与同伴场景下的功能障碍。",
+        dom_apsd_t: "人际与行为特质（APSD · 2项）",
+        dom_apsd_d: "自恋特质（+0.1133，100% Bootstrap 选中率）与冲动特质（+0.0733）捕捉超越核心多动症状的情感-人际风险特征。",
+        dom_psi_t: "照护者养育压力（PSI-SF · 2项）",
+        dom_psi_d: "困难儿童评分（+0.0244）正向关联风险；父母困扰（−0.0399）在控制儿童情绪与家庭功能严重度后呈现条件抑制效应。",
+        dom_demo_t: "人口学（2项）与日常节律（1项）",
+        dom_demo_d: "男性（+0.7526，OR 2.12）、较大评估年龄（+0.0771/岁）及 QCD 学校时段功能（−0.0615，评分越高表示节律功能越好）。",
+        h_perf: "3. 时间验证表现与 116 种机器学习流水线基准",
+        p_perf: "在时间验证集（<em>n</em> = 962）中，锁定 <code>LR14</code> 取得 AUROC <strong>0.752</strong>（95% CI 0.706–0.799）及 Davis–Goadrich AUPRC <strong>0.335</strong>（阶梯 AP <strong>0.341</strong>，对照基线患病率 0.133），仅用 39% 的变量即与 36 变量随机森林持平（<code>RF36</code>：0.750，DeLong <em>P</em> = 0.882），并显著优于 <code>Conners-HI</code>（0.695，<em>P</em> = 0.020）、<code>SNAP-Core</code>（0.658，<em>P</em> = 0.002）、<code>LR10</code>（0.739，<em>P</em> = 0.009）与 <code>LR11</code>（0.744，<em>P</em> = 0.034）。相较 <code>CoreADHD-4</code>（0.710；ΔAUC +0.042，<em>P</em> = 0.080），<code>LR14</code> 显著提升连续 NRI（+0.491，<em>P</em> &lt; 0.001）与 IDI（+0.099，<em>P</em> &lt; 0.001），且在锁定 Youden 阈值下减少 <strong>50 例假阳性</strong>。",
+        p_bench: "在涵盖 15 种特征选择器 × 11 种分类器的 <strong>116 条机器学习流水线</strong>系统基准测试中，线性/正则化模型包揽全部前 <strong>#1–#87</strong> 名，全部 29 条非线性树/核/神经网络流水线因严重过拟合聚集于 <strong>#88–#116</strong> 名（训练集至验证集衰减：RF −0.221、SVM −0.197、XGBoost −0.117，而 <code>LR14</code> 仅 −0.054）。在所有变量数 <em>k</em> ≤ 14 的模型中，<code>LR14</code> 排名 <strong>第 1</strong>。",
+        h_util: "4. 临床分诊效用与多模态拓展验证",
+        li_tertile: "<strong>三层风险分层：</strong>按训练集锁定三分位切点可将验证集清晰区分为低危（&lt;0.0766：<strong>4.6%</strong> [16/345]）、中危（0.0766–0.2057：<strong>9.1%</strong> [28/309]）与高危（≥0.2057：<strong>27.3%</strong> [84/308]；χ² <em>P</em> = 5.8 × 10⁻¹⁸），支持门诊精准安排结构化临床访谈。",
+        li_teacher: "<strong>配对教师量表增益（<em>n</em> = 930）：</strong>配对 Firth 回归加入 5 项非 DBD 教师分量表后，验证 AUROC 由 <strong>0.754 提升至 0.776</strong>（<em>P</em> = 0.006）；加入全部 8 项教师分量表进一步达到 <strong>0.791</strong>（<em>P</em> = 0.001），证实跨场景多报告人信息具有明确增量价值。",
+        li_blood: "<strong>配对常规血液检验（<em>n</em> = 574，严格按子项目 ±180 天时间窗掩码）：</strong>单独血常规+生化 15 项指标仅达随机水平（AUROC <strong>0.514</strong> [0.446–0.582]），叠加至配对 <code>LR14</code> Ridge 模型后无任何增益（<strong>0.747 vs 0.751</strong>；ΔAUC −0.004，<em>P</em> = 0.476），反对单纯为 DBD 筛查增加常规静脉采血。",
+        h_figs: "5. 论文主图速览（Fig. 1–4）",
+        p_figs: "点击任意缩略图即可全屏查看高清主图与完整图注，或进入 <a href=\"./eval/?tab=figures\"><strong>模型评估工作台 → 论文主图画廊</strong></a> 联动浏览 4 幅终稿主图（Fig. 1–4；补充图见投稿评审附件）。",
+        tag_main: "主图",
+        h_gov: "6. 校准治理、隐私合规与平台导航",
+        p_gov_1: "鉴于时间验证提示校准漂移（斜率 0.73；CITL −0.46；Brier 0.1080 优于零模型 0.1154；探索性验证集内截距再校准可将 Brier 降至 0.1033），外中心应用前应执行本地截距/斜率再校准。您可通过下方入口进入完整交互评估工作台或在线计算器：",
+        btn_go_eval: "进入 9 标签模型评估工作台",
+        btn_go_pred: "进入在线风险计算器",
+        ref_card: "<strong>单位署名与隐私声明：</strong>昆明医科大学附属儿童医院（昆明市儿童医院）儿童保健科 / 发育行为儿科。本静态配套平台 100% 在用户浏览器本地基于锁定回归权重与队列汇总统计运行，不存储、不上传任何真实患者个体数据或隐私标识符。学术联系邮箱：<a href=\"mailto:chenjiyu1994@hotmail.com\">chenjiyu1994@hotmail.com</a>。",
+        footer_main: "学龄期 ADHD 共病 DBD 风险分层平台 · 昆明市儿童医院儿童保健科 / 发育行为儿科",
+        footer_sub: "仅供医学科研与学术同行评议参考 · 零后端纯静态 Web 应用 · 联系邮箱：chenjiyu1994@hotmail.com"
+      }
+    };
+
+    let lang = localStorage.getItem('adhd_portal_lang') || 'en';
+    let FIG_DATA = null;
+
+    function renderHomeFigures() {
+      const grid = document.getElementById('home-fig-grid');
+      if (!grid || !FIG_DATA) return;
+      const mains = (FIG_DATA.figures || []).filter(f => f.category === 'main');
+      const tagTxt = I18N[lang].tag_main;
+      grid.innerHTML = mains.map(f => {
+        const title = lang === 'zh' ? f.title_zh : f.title_en;
+        const cap = lang === 'zh' ? f.caption_zh : f.caption_en;
+        const src = './static/figures/' + f.filename;
+        return `<div class="fig-card" data-fig-id="${f.id}" tabindex="0" role="button">
+          <div class="fig-thumb"><img src="${src}" alt="${title}" loading="lazy"></div>
+          <div class="fig-meta">
+            <span class="fig-tag main">${tagTxt}</span>
+            <h4 class="fig-title">${title}</h4>
+            <p class="fig-desc">${cap}</p>
+          </div>
+        </div>`;
+      }).join('');
+      grid.querySelectorAll('.fig-card').forEach(card => {
+        const open = () => {
+          const fig = mains.find(x => x.id === card.getAttribute('data-fig-id'));
+          if (!fig) return;
+          document.getElementById('lb-title').textContent = lang === 'zh' ? fig.title_zh : fig.title_en;
+          document.getElementById('lb-img').src = './static/figures/' + fig.filename;
+          document.getElementById('lb-cap').textContent = lang === 'zh' ? fig.caption_zh : fig.caption_en;
+          document.getElementById('fig-lightbox').classList.add('open');
+        };
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      });
+    }
+
+    function applyLang(next) {
+      lang = (next === 'zh') ? 'zh' : 'en';
+      localStorage.setItem('adhd_portal_lang', lang);
+      document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+      document.title = lang === 'zh'
+        ? 'ADHD 共病 DBD 风险分层平台 — 研究总览'
+        : 'ADHD + DBD Risk Stratification Portal — Study Overview';
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k] !== undefined) el.textContent = dict[k];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const k = el.getAttribute('data-i18n-html');
+        if (dict[k] !== undefined) el.innerHTML = dict[k];
+      });
+      document.querySelectorAll('.lang-switch button').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      renderHomeFigures();
+    }
+
+    const lb = document.getElementById('fig-lightbox');
+    if (lb) {
+      document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('open'));
+      lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+    }
+
+    fetch('./data/figures_manifest.json')
+      .then(r => r.json())
+      .then(d => { FIG_DATA = d; renderHomeFigures(); })
+      .catch(err => console.error('Failed to load figures manifest:', err));
+
+    document.querySelectorAll('.lang-switch button').forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+    });
+
+    const navToggle = document.getElementById('nav-toggle');
+    const siteNav = document.getElementById('site-nav');
+    if (navToggle && siteNav) {
+      navToggle.addEventListener('click', () => siteNav.classList.toggle('active'));
+    }
+
+    const tocToggle = document.getElementById('toc-toggle');
+    const tocSidebar = document.getElementById('toc-sidebar');
+    const tocArrow = document.getElementById('toc-arrow');
+    if (tocToggle && tocSidebar) {
+      tocToggle.addEventListener('click', () => {
+        tocSidebar.classList.toggle('toc-collapsed');
+        if (tocArrow) tocArrow.textContent = tocSidebar.classList.contains('toc-collapsed') ? '▸' : '▾';
+      });
+    }
+
+    applyLang(lang);
+  })();
+  </script>
+</body>
+</html>

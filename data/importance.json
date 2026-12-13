@@ -1,0 +1,428 @@
+{
+  "shap_global": {
+    "LR14": [
+      {
+        "feature": "brief_emotional_ctrl",
+        "label_en": "BRIEF Emotional Control",
+        "mean_abs_shap": 0.0652,
+        "direction": "positive"
+      },
+      {
+        "feature": "brief_work_mem",
+        "label_en": "BRIEF Working Memory",
+        "mean_abs_shap": 0.0398,
+        "direction": "negative"
+      },
+      {
+        "feature": "weiss_family",
+        "label_en": "WFIRS-P Family",
+        "mean_abs_shap": 0.0384,
+        "direction": "positive"
+      },
+      {
+        "feature": "psi_distress",
+        "label_en": "PSI Parental Distress",
+        "mean_abs_shap": 0.0345,
+        "direction": "negative"
+      },
+      {
+        "feature": "brief_initiate",
+        "label_en": "BRIEF Initiate",
+        "mean_abs_shap": 0.0307,
+        "direction": "negative"
+      },
+      {
+        "feature": "brief_monitor",
+        "label_en": "BRIEF Monitor",
+        "mean_abs_shap": 0.0302,
+        "direction": "positive"
+      },
+      {
+        "feature": "apsd_narcissism",
+        "label_en": "APSD Narcissism",
+        "mean_abs_shap": 0.0296,
+        "direction": "positive"
+      },
+      {
+        "feature": "male",
+        "label_en": "Male sex",
+        "mean_abs_shap": 0.0211,
+        "direction": "positive"
+      },
+      {
+        "feature": "psi_difficult_child",
+        "label_en": "PSI Difficult Child",
+        "mean_abs_shap": 0.0196,
+        "direction": "positive"
+      },
+      {
+        "feature": "weiss_social",
+        "label_en": "WFIRS-P Social Activities",
+        "mean_abs_shap": 0.0187,
+        "direction": "positive"
+      },
+      {
+        "feature": "age_y",
+        "label_en": "Age",
+        "mean_abs_shap": 0.0126,
+        "direction": "positive"
+      },
+      {
+        "feature": "apsd_impulsivity",
+        "label_en": "APSD Impulsivity",
+        "mean_abs_shap": 0.0125,
+        "direction": "positive"
+      },
+      {
+        "feature": "qcd_school",
+        "label_en": "QCD School",
+        "mean_abs_shap": 0.0124,
+        "direction": "negative"
+      },
+      {
+        "feature": "weiss_risky",
+        "label_en": "WFIRS-P Risky Activities",
+        "mean_abs_shap": 0.004,
+        "direction": "positive"
+      }
+    ]
+  },
+  "shap_meta": {
+    "n_val": 962,
+    "permutations": 400,
+    "background_n": 200,
+    "max_additivity_error": 8.9e-16
+  },
+  "bootstrap_stability": [
+    {
+      "variable": "brief_emotional_ctrl",
+      "label_en": "BRIEF Emotional Control",
+      "freq_pct": 100.0,
+      "selected_lr14": true
+    },
+    {
+      "variable": "weiss_family",
+      "label_en": "WFIRS-P Family",
+      "freq_pct": 100.0,
+      "selected_lr14": true
+    },
+    {
+      "variable": "apsd_narcissism",
+      "label_en": "APSD Narcissism",
+      "freq_pct": 100.0,
+      "selected_lr14": true
+    },
+    {
+      "variable": "male",
+      "label_en": "Male sex",
+      "freq_pct": 96.2,
+      "selected_lr14": true
+    },
+    {
+      "variable": "weiss_social",
+      "label_en": "WFIRS-P Social Activities",
+      "freq_pct": 95.0,
+      "selected_lr14": true
+    },
+    {
+      "variable": "brief_work_mem",
+      "label_en": "BRIEF Working Memory",
+      "freq_pct": 94.8,
+      "selected_lr14": true
+    },
+    {
+      "variable": "psi_distress",
+      "label_en": "PSI Parental Distress",
+      "freq_pct": 91.0,
+      "selected_lr14": true
+    },
+    {
+      "variable": "apsd_impulsivity",
+      "label_en": "APSD Impulsivity",
+      "freq_pct": 85.8,
+      "selected_lr14": true
+    },
+    {
+      "variable": "brief_initiate",
+      "label_en": "BRIEF Initiate",
+      "freq_pct": 81.6,
+      "selected_lr14": true
+    },
+    {
+      "variable": "brief_monitor",
+      "label_en": "BRIEF Monitor",
+      "freq_pct": 79.0,
+      "selected_lr14": true
+    },
+    {
+      "variable": "psi_difficult_child",
+      "label_en": "PSI Difficult Child",
+      "freq_pct": 74.8,
+      "selected_lr14": true
+    },
+    {
+      "variable": "weiss_risky",
+      "label_en": "WFIRS-P Risky Activities",
+      "freq_pct": 64.2,
+      "selected_lr14": true
+    },
+    {
+      "variable": "age_y",
+      "label_en": "Age",
+      "freq_pct": 62.0,
+      "selected_lr14": true
+    },
+    {
+      "variable": "qcd_school",
+      "label_en": "QCD School",
+      "freq_pct": 53.8,
+      "selected_lr14": true
+    },
+    {
+      "variable": "parent_phq9",
+      "label_en": "Parental PHQ-9",
+      "freq_pct": 50.4,
+      "selected_lr14": false
+    },
+    {
+      "variable": "srs_mannerisms",
+      "label_en": "SRS Autistic Mannerisms",
+      "freq_pct": 36.6,
+      "selected_lr14": false
+    },
+    {
+      "variable": "srs_motivation",
+      "label_en": "SRS Social Motivation",
+      "freq_pct": 33.6,
+      "selected_lr14": false
+    },
+    {
+      "variable": "brief_org_mat",
+      "label_en": "BRIEF Org. of Materials",
+      "freq_pct": 31.2,
+      "selected_lr14": false
+    },
+    {
+      "variable": "sdq_peer",
+      "label_en": "SDQ Peer Problems",
+      "freq_pct": 28.8,
+      "selected_lr14": false
+    },
+    {
+      "variable": "weiss_self_concept",
+      "label_en": "WFIRS-P Self-Concept",
+      "freq_pct": 25.4,
+      "selected_lr14": false
+    }
+  ],
+  "k_sensitivity": [
+    {
+      "k": 3,
+      "added_variable": "apsd_narcissism",
+      "added_label": "APSD Narcissism",
+      "EPV": 87.3,
+      "CV_AUC": 0.7495,
+      "CV_SE": 0.0076,
+      "train_AUC": 0.7532,
+      "val_AUC": 0.7361,
+      "val_CI_low": 0.6876,
+      "val_CI_high": 0.7846,
+      "primary": 0
+    },
+    {
+      "k": 4,
+      "added_variable": "male",
+      "added_label": "Male sex",
+      "EPV": 65.5,
+      "CV_AUC": 0.7574,
+      "CV_SE": 0.0076,
+      "train_AUC": 0.7611,
+      "val_AUC": 0.728,
+      "val_CI_low": 0.6784,
+      "val_CI_high": 0.7776,
+      "primary": 0
+    },
+    {
+      "k": 5,
+      "added_variable": "weiss_social",
+      "added_label": "WFIRS-P Social Activities",
+      "EPV": 52.4,
+      "CV_AUC": 0.7605,
+      "CV_SE": 0.0078,
+      "train_AUC": 0.7647,
+      "val_AUC": 0.7301,
+      "val_CI_low": 0.6803,
+      "val_CI_high": 0.7798,
+      "primary": 0
+    },
+    {
+      "k": 6,
+      "added_variable": "brief_work_mem",
+      "added_label": "BRIEF Working Memory",
+      "EPV": 43.7,
+      "CV_AUC": 0.7706,
+      "CV_SE": 0.0076,
+      "train_AUC": 0.7761,
+      "val_AUC": 0.7314,
+      "val_CI_low": 0.682,
+      "val_CI_high": 0.7808,
+      "primary": 0
+    },
+    {
+      "k": 7,
+      "added_variable": "psi_distress",
+      "added_label": "PSI Parental Distress",
+      "EPV": 37.4,
+      "CV_AUC": 0.7776,
+      "CV_SE": 0.0073,
+      "train_AUC": 0.7844,
+      "val_AUC": 0.7389,
+      "val_CI_low": 0.6899,
+      "val_CI_high": 0.7878,
+      "primary": 0
+    },
+    {
+      "k": 8,
+      "added_variable": "apsd_impulsivity",
+      "added_label": "APSD Impulsivity",
+      "EPV": 32.8,
+      "CV_AUC": 0.7801,
+      "CV_SE": 0.0078,
+      "train_AUC": 0.7882,
+      "val_AUC": 0.7457,
+      "val_CI_low": 0.6977,
+      "val_CI_high": 0.7937,
+      "primary": 0
+    },
+    {
+      "k": 9,
+      "added_variable": "brief_initiate",
+      "added_label": "BRIEF Initiate",
+      "EPV": 29.1,
+      "CV_AUC": 0.7855,
+      "CV_SE": 0.0075,
+      "train_AUC": 0.7939,
+      "val_AUC": 0.7411,
+      "val_CI_low": 0.6931,
+      "val_CI_high": 0.789,
+      "primary": 0
+    },
+    {
+      "k": 10,
+      "added_variable": "brief_monitor",
+      "added_label": "BRIEF Monitor",
+      "EPV": 26.2,
+      "CV_AUC": 0.7895,
+      "CV_SE": 0.0076,
+      "train_AUC": 0.8,
+      "val_AUC": 0.7389,
+      "val_CI_low": 0.6907,
+      "val_CI_high": 0.7872,
+      "primary": 0
+    },
+    {
+      "k": 11,
+      "added_variable": "psi_difficult_child",
+      "added_label": "PSI Difficult Child",
+      "EPV": 23.8,
+      "CV_AUC": 0.7904,
+      "CV_SE": 0.0074,
+      "train_AUC": 0.8013,
+      "val_AUC": 0.7444,
+      "val_CI_low": 0.6972,
+      "val_CI_high": 0.7916,
+      "primary": 0
+    },
+    {
+      "k": 12,
+      "added_variable": "weiss_risky",
+      "added_label": "WFIRS-P Risky Activities",
+      "EPV": 21.8,
+      "CV_AUC": 0.7897,
+      "CV_SE": 0.0074,
+      "train_AUC": 0.8016,
+      "val_AUC": 0.7449,
+      "val_CI_low": 0.6978,
+      "val_CI_high": 0.792,
+      "primary": 0
+    },
+    {
+      "k": 13,
+      "added_variable": "age_y",
+      "added_label": "Age",
+      "EPV": 20.2,
+      "CV_AUC": 0.7912,
+      "CV_SE": 0.0072,
+      "train_AUC": 0.804,
+      "val_AUC": 0.7491,
+      "val_CI_low": 0.7025,
+      "val_CI_high": 0.7956,
+      "primary": 0
+    },
+    {
+      "k": 14,
+      "added_variable": "qcd_school",
+      "added_label": "QCD School",
+      "EPV": 18.7,
+      "CV_AUC": 0.7923,
+      "CV_SE": 0.007,
+      "train_AUC": 0.8057,
+      "val_AUC": 0.7521,
+      "val_CI_low": 0.7057,
+      "val_CI_high": 0.7986,
+      "primary": 1
+    },
+    {
+      "k": 15,
+      "added_variable": "parent_phq9",
+      "added_label": "Parental PHQ-9",
+      "EPV": 17.5,
+      "CV_AUC": 0.792,
+      "CV_SE": 0.007,
+      "train_AUC": 0.8073,
+      "val_AUC": 0.7548,
+      "val_CI_low": 0.7086,
+      "val_CI_high": 0.8011,
+      "primary": 0
+    },
+    {
+      "k": 16,
+      "added_variable": "srs_mannerisms",
+      "added_label": "SRS Autistic Mannerisms",
+      "EPV": 16.4,
+      "CV_AUC": 0.791,
+      "CV_SE": 0.0071,
+      "train_AUC": 0.8072,
+      "val_AUC": 0.7546,
+      "val_CI_low": 0.7084,
+      "val_CI_high": 0.8009,
+      "primary": 0
+    },
+    {
+      "k": 17,
+      "added_variable": "srs_motivation",
+      "added_label": "SRS Social Motivation",
+      "EPV": 15.4,
+      "CV_AUC": 0.7904,
+      "CV_SE": 0.007,
+      "train_AUC": 0.8076,
+      "val_AUC": 0.7572,
+      "val_CI_low": 0.7116,
+      "val_CI_high": 0.8028,
+      "primary": 0
+    },
+    {
+      "k": 18,
+      "added_variable": "brief_org_mat",
+      "added_label": "BRIEF Org. of Materials",
+      "EPV": 14.6,
+      "CV_AUC": 0.7896,
+      "CV_SE": 0.0069,
+      "train_AUC": 0.8076,
+      "val_AUC": 0.7544,
+      "val_CI_low": 0.7083,
+      "val_CI_high": 0.8004,
+      "primary": 0
+    }
+  ]
+}

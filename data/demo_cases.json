@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "id": "low",
+      "name_en": "Low-Risk Synthetic Case",
+      "name_zh": "低危虚拟教学病例",
+      "summary_en": "Synthetic school-age girl with mild emotional dysregulation, preserved family/social functioning, and low narcissistic traits (Low tertile < 0.0766).",
+      "summary_zh": "虚拟教学病例：情绪控制良好、家庭与社会功能损害轻、自恋特质低的学龄期女童（低危三分位 < 0.0766）。",
+      "features": {
+        "male": 0,
+        "age_y": 7.5,
+        "brief_emotional_ctrl": 14,
+        "brief_monitor": 17,
+        "brief_work_mem": 24,
+        "brief_initiate": 17,
+        "weiss_family": 0.3,
+        "weiss_social": 0.43,
+        "weiss_risky": 0.1,
+        "apsd_narcissism": 2,
+        "apsd_impulsivity": 4,
+        "psi_difficult_child": 28,
+        "psi_distress": 34,
+        "qcd_school": 7
+      },
+      "expected_lr14_prob": 0.0067
+    },
+    {
+      "id": "mid",
+      "name_en": "Intermediate-Risk Synthetic Case",
+      "name_zh": "中危虚拟教学病例",
+      "summary_en": "Synthetic school-age boy with moderate executive and family impairment near cohort medians (Intermediate tertile 0.0766–0.2057).",
+      "summary_zh": "虚拟教学病例：各项执行功能与家庭损害处于队列中位附近的学龄期男童（中危三分位 0.0766–0.2057）。",
+      "features": {
+        "male": 1,
+        "age_y": 8.5,
+        "brief_emotional_ctrl": 18,
+        "brief_monitor": 20,
+        "brief_work_mem": 23,
+        "brief_initiate": 16,
+        "weiss_family": 0.6,
+        "weiss_social": 0.71,
+        "weiss_risky": 0.2,
+        "apsd_narcissism": 4,
+        "apsd_impulsivity": 5,
+        "psi_difficult_child": 34,
+        "psi_distress": 31,
+        "qcd_school": 6
+      },
+      "expected_lr14_prob": 0.1199
+    },
+    {
+      "id": "high",
+      "name_en": "High-Risk Synthetic Case",
+      "name_zh": "高危虚拟教学病例",
+      "summary_en": "Synthetic school-age boy with pronounced emotional dysregulation, severe family/social strain, and elevated APSD narcissism (High tertile ≥ 0.2057).",
+      "summary_zh": "虚拟教学病例：显著情绪失调、重度家庭与社会功能受损且自恋特质偏高的学龄期男童（高危三分位 ≥ 0.2057）。",
+      "features": {
+        "male": 1,
+        "age_y": 9.8,
+        "brief_emotional_ctrl": 25,
+        "brief_monitor": 22,
+        "brief_work_mem": 21,
+        "brief_initiate": 14,
+        "weiss_family": 1.4,
+        "weiss_social": 1.29,
+        "weiss_risky": 0.5,
+        "apsd_narcissism": 8,
+        "apsd_impulsivity": 7,
+        "psi_difficult_child": 42,
+        "psi_distress": 27,
+        "qcd_school": 4
+      },
+      "expected_lr14_prob": 0.868
+    }
+  ]
+}

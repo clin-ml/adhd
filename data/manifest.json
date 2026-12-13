@@ -1,0 +1,132 @@
+{
+  "version": "1.0-v5-ajp",
+  "created_at": "2026-12-13",
+  "contact_email": "chenjiyu1994@hotmail.com",
+  "portal_url": "https://clin-ml.github.io/adhd/",
+  "journal_target": "Asian Journal of Psychiatry",
+  "study": {
+    "title_en": "Risk stratification for comorbid disruptive behavior disorders in school-age children with ADHD: Development and temporal validation of a prediction model in a Chinese clinical cohort",
+    "title_zh": "2,374例学龄期ADHD儿童共病破坏性行为障碍的风险分层：中国临床预测模型的开发与时间验证",
+    "institution_en": "Department of Child Healthcare / Developmental–Behavioral Pediatrics, Kunming Children's Hospital, Yunnan, China",
+    "institution_zh": "昆明医科大学附属儿童医院（昆明市儿童医院）儿童保健科 / 发育行为儿科",
+    "cohort_period": "2021-07-07 to 2024-06-29 (primary); 2024-07-01 to 2025-03-28 (audit)",
+    "train_n": 1412,
+    "train_events": 262,
+    "test_n": 962,
+    "test_events": 128,
+    "total_n": 2374,
+    "total_events": 390,
+    "audit_n": 1190,
+    "audit_events": 12
+  },
+  "primary_model": "lr14",
+  "default_threshold": 0.1924,
+  "tertiles": [
+    0.0766,
+    0.2057
+  ],
+  "calibration_drift": {
+    "val_slope": 0.7252,
+    "val_slope_ci": [
+      0.5724,
+      0.9103
+    ],
+    "val_citl": -0.4597,
+    "val_citl_ci": [
+      -0.6971,
+      -0.2552
+    ],
+    "val_oe": 0.7347,
+    "val_oe_ci": [
+      0.6217,
+      0.8448
+    ],
+    "val_brier": 0.108,
+    "val_brier_ci": [
+      0.0936,
+      0.1214
+    ],
+    "val_brier_null": 0.1154,
+    "val_brier_recal": 0.1033
+  },
+  "models": [
+    "lr14",
+    "lr10",
+    "lr11",
+    "lr10_func"
+  ],
+  "evaluation_models": [
+    "LR14",
+    "RF36",
+    "CoreADHD-4",
+    "Conners-HI",
+    "SNAP-Core"
+  ],
+  "threshold_presets": [
+    {
+      "id": "low_tertile",
+      "label_en": "High-Sensitivity Tertile (τ = 0.0766)",
+      "label_zh": "高敏感三分位档 (τ = 0.0766)",
+      "threshold": 0.0766,
+      "note_en": "Locked development low/intermediate tertile boundary; low-risk stratum (<0.0766) had 4.6% (16/345) recorded DBD.",
+      "note_zh": "锁定训练集低/中危三分位切点；低于0.0766的低危组验证集实测DBD记录率仅4.6%（16/345）。",
+      "test_metrics": {
+        "tp": 112,
+        "tn": 329,
+        "fp": 505,
+        "fn": 16,
+        "flagged_n": 617,
+        "flagged_pct": 64.1,
+        "sensitivity": 0.875,
+        "specificity": 0.3945,
+        "ppv": 0.1815,
+        "npv": 0.9536,
+        "accuracy": 0.4584
+      }
+    },
+    {
+      "id": "youden",
+      "label_en": "Primary Locked Youden (τ = 0.1924)",
+      "label_zh": "主推荐锁定 Youden 档 (τ = 0.1924)",
+      "threshold": 0.1924,
+      "note_en": "Development Youden cutoff; validation Sens 69.5%, Spec 71.0%, NPV 93.8%, avoiding 50 false positives vs CoreADHD-4.",
+      "note_zh": "锁定训练集Youden主阈值；验证集敏感度69.5%、特异度71.0%、NPV 93.8%，较CoreADHD-4减少50例假阳性。",
+      "test_metrics": {
+        "tp": 89,
+        "tn": 592,
+        "fp": 242,
+        "fn": 39,
+        "flagged_n": 331,
+        "flagged_pct": 34.4,
+        "sensitivity": 0.6953,
+        "specificity": 0.7098,
+        "ppv": 0.2689,
+        "npv": 0.9382,
+        "accuracy": 0.7079
+      }
+    },
+    {
+      "id": "high_tertile",
+      "label_en": "High-Risk Enrichment (τ = 0.2057)",
+      "label_zh": "高危优先分诊档 (τ = 0.2057)",
+      "threshold": 0.2057,
+      "note_en": "Locked development high-risk tertile boundary; high-risk stratum (≥0.2057) enriched recorded DBD to 27.3% (84/308).",
+      "note_zh": "锁定训练集高危三分位切点；≥0.2057高危组验证集实测DBD记录率达27.3%（84/308），适合资源紧张门诊优先评估。",
+      "test_metrics": {
+        "tp": 84,
+        "tn": 610,
+        "fp": 224,
+        "fn": 44,
+        "flagged_n": 308,
+        "flagged_pct": 32.0,
+        "sensitivity": 0.6562,
+        "specificity": 0.7314,
+        "ppv": 0.2727,
+        "npv": 0.9327,
+        "accuracy": 0.7214
+      }
+    }
+  ],
+  "disclaimer_en": "For medical research and academic peer review only. Because temporal validation showed absolute risk overestimation (slope 0.73; CITL −0.46), LR14 supports clinical triage prioritization rather than standalone diagnosis or uncalibrated probability estimation, pending prospective multicenter external validation.",
+  "disclaimer_zh": "本平台与模型仅供医学科研验证与学术评审参考。鉴于时间验证中存在系统性绝对风险高估（斜率 0.73；CITL −0.46），LR14 仅用于临床评估优先级分诊辅助，不可替代执业医师的结构化诊断与临床决策。"
+}

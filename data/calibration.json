@@ -1,0 +1,276 @@
+{
+  "summary_ci": {
+    "slope_ci": [
+      0.5724,
+      0.9103
+    ],
+    "citl_ci": [
+      -0.6971,
+      -0.2552
+    ],
+    "oe_ci": [
+      0.6217,
+      0.8448
+    ],
+    "brier_ci": [
+      0.0936,
+      0.1214
+    ]
+  },
+  "null_brier": 0.1154,
+  "recal_brier": 0.1033,
+  "by_model": {
+    "LR14 (Validation)": {
+      "main": {
+        "bins": [
+          {
+            "mean_pred": 0.0164,
+            "obs_rate": 0.0206,
+            "n": 97
+          },
+          {
+            "mean_pred": 0.0339,
+            "obs_rate": 0.0729,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.0523,
+            "obs_rate": 0.0417,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.0738,
+            "obs_rate": 0.0625,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.1004,
+            "obs_rate": 0.0625,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.1326,
+            "obs_rate": 0.0625,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.1867,
+            "obs_rate": 0.1667,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.2552,
+            "obs_rate": 0.2188,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.359,
+            "obs_rate": 0.1979,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.598,
+            "obs_rate": 0.4227,
+            "n": 97
+          }
+        ],
+        "brier_score": 0.108,
+        "ICI": 0.0567,
+        "E50": 0.0372,
+        "E90": 0.1739,
+        "slope": 0.73,
+        "citl": -0.46,
+        "oe": 0.735
+      }
+    },
+    "LR14 (Development)": {
+      "main": {
+        "bins": [
+          {
+            "mean_pred": 0.0169,
+            "obs_rate": 0.0211,
+            "n": 142
+          },
+          {
+            "mean_pred": 0.0364,
+            "obs_rate": 0.0284,
+            "n": 141
+          },
+          {
+            "mean_pred": 0.0578,
+            "obs_rate": 0.0567,
+            "n": 141
+          },
+          {
+            "mean_pred": 0.081,
+            "obs_rate": 0.0851,
+            "n": 141
+          },
+          {
+            "mean_pred": 0.1094,
+            "obs_rate": 0.0851,
+            "n": 141
+          },
+          {
+            "mean_pred": 0.1473,
+            "obs_rate": 0.1348,
+            "n": 141
+          },
+          {
+            "mean_pred": 0.1962,
+            "obs_rate": 0.2057,
+            "n": 141
+          },
+          {
+            "mean_pred": 0.2608,
+            "obs_rate": 0.2553,
+            "n": 141
+          },
+          {
+            "mean_pred": 0.3651,
+            "obs_rate": 0.383,
+            "n": 141
+          },
+          {
+            "mean_pred": 0.6047,
+            "obs_rate": 0.5986,
+            "n": 142
+          }
+        ],
+        "brier_score": 0.1187,
+        "ICI": 0.0093,
+        "E50": 0.0061,
+        "E90": 0.0178,
+        "slope": 1.02,
+        "citl": -0.02,
+        "oe": 0.988
+      }
+    },
+    "RF36 (Validation)": {
+      "main": {
+        "bins": [
+          {
+            "mean_pred": 0.0445,
+            "obs_rate": 0.0412,
+            "n": 97
+          },
+          {
+            "mean_pred": 0.0714,
+            "obs_rate": 0.0625,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.0923,
+            "obs_rate": 0.0417,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.1148,
+            "obs_rate": 0.0312,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.1408,
+            "obs_rate": 0.0833,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.1682,
+            "obs_rate": 0.0938,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.2046,
+            "obs_rate": 0.1042,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.2497,
+            "obs_rate": 0.2188,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.3096,
+            "obs_rate": 0.25,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.4309,
+            "obs_rate": 0.4021,
+            "n": 97
+          }
+        ],
+        "brier_score": 0.1048,
+        "ICI": 0.0497,
+        "E50": 0.0506,
+        "E90": 0.0835,
+        "slope": 1.23,
+        "citl": -0.41,
+        "oe": 0.728
+      }
+    },
+    "CoreADHD-4 (Validation)": {
+      "main": {
+        "bins": [
+          {
+            "mean_pred": 0.0581,
+            "obs_rate": 0.0515,
+            "n": 97
+          },
+          {
+            "mean_pred": 0.083,
+            "obs_rate": 0.0417,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.1037,
+            "obs_rate": 0.0625,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.1232,
+            "obs_rate": 0.0729,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.1455,
+            "obs_rate": 0.1042,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.1697,
+            "obs_rate": 0.0729,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.1963,
+            "obs_rate": 0.1354,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.2371,
+            "obs_rate": 0.2396,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.2976,
+            "obs_rate": 0.2083,
+            "n": 96
+          },
+          {
+            "mean_pred": 0.43,
+            "obs_rate": 0.3402,
+            "n": 97
+          }
+        ],
+        "brier_score": 0.1113,
+        "ICI": 0.052,
+        "E50": 0.0458,
+        "E90": 0.0898,
+        "slope": 1.0,
+        "citl": -0.42,
+        "oe": 0.721
+      }
+    }
+  }
+}
